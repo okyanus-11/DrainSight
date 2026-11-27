@@ -1,3 +1,4 @@
+import argparse
 import unittest
 
 from src.predict import confidence_value, positive_int, top_class_predictions
@@ -8,7 +9,7 @@ class ArgumentTypeTests(unittest.TestCase):
         self.assertEqual(positive_int("4"), 4)
 
     def test_positive_int_rejects_zero(self):
-        with self.assertRaises(Exception):
+        with self.assertRaises(argparse.ArgumentTypeError):
             positive_int("0")
 
     def test_confidence_accepts_boundaries(self):
@@ -16,7 +17,7 @@ class ArgumentTypeTests(unittest.TestCase):
         self.assertEqual(confidence_value("1"), 1.0)
 
     def test_confidence_rejects_out_of_range_value(self):
-        with self.assertRaises(Exception):
+        with self.assertRaises(argparse.ArgumentTypeError):
             confidence_value("1.1")
 
 
@@ -39,5 +40,3 @@ class PredictionRankingTests(unittest.TestCase):
             5,
         )
         self.assertEqual(len(predictions), 2)
-
-
