@@ -26,6 +26,7 @@ DrainSight/
 │   └── drainsight-yolo11-cls.pt   # tracked with Git LFS
 ├── .gitattributes
 ├── .gitignore
+├── LICENSE
 ├── MODEL.md
 ├── pyproject.toml
 ├── requirements.txt
@@ -136,4 +137,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for development guidelines.
 
 ## License
 
-No license has been added yet. Until the repository includes a license, the default copyright rules apply; do not assume reuse or redistribution is permitted.
+DrainSight is licensed under the **MIT License**. You may use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the software, subject to the conditions in the [LICENSE](LICENSE) file.
+
+The MIT License requires including the copyright and permission notice in copies or substantial portions of the software. The software is provided "AS IS", without warranty of any kind.
