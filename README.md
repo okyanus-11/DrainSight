@@ -1,77 +1,139 @@
 # DrainSight
 
-An experimental computer-vision project for classifying floor storm-drain conditions with a custom-trained YOLO11 image-classification model.
+**Experimental storm-drain condition classification with a custom-trained YOLO11 image-classification model.**
 
-## What it classifies
+DrainSight predicts which of three visible conditions best matches an input image:
 
-- **Open** — the drain appears open.
-- **Leaf-clogged** — leaves obstruct the drain.
-- **Underwater** — the drain is covered or submerged by water.
-
-## Model
-
-| Property | Value |
+| Class | Meaning |
 |---|---|
-| Architecture family | Ultralytics YOLO11 |
-| Task | Image classification |
-| Weights | `weights/drainsight-yolo11-cls.pt` |
-| Training images | 188 |
-| Classes | 3 |
+| `Open` | The drain appears unobstructed. |
+| `Leaf-clogged` | Leaves appear to obstruct the drain. |
+| `Underwater` | Water covers or submerges the visible drain. |
 
-The model was trained on 188 images. This is an early experimental dataset; performance and generalization have not yet been independently established. Do not treat predictions as a substitute for on-site inspection or flood-risk assessment.
+> **Research prototype:** the model was trained on 188 images. Its accuracy and real-world generalization have not yet been independently measured. Do not use its predictions as the sole basis for maintenance, safety, or flood-response decisions.
 
-## Setup
+## Repository layout
 
-Python 3.10+ is recommended.
-
-```bash
-python -m venv .venv
+```text
+DrainSight/
+├── .github/workflows/tests.yml
+├── src/
+│   ├── __init__.py
+│   └── predict.py
+├── tests/
+│   └── test_predict.py
+├── weights/
+│   └── drainsight-yolo11-cls.pt   # tracked with Git LFS
+├── .gitattributes
+├── .gitignore
+├── MODEL.md
+├── pyproject.toml
+├── requirements.txt
+└── README.md
 ```
 
-Activate the environment, then install dependencies:
+## Requirements
+
+- Python 3.10 or newer
+- Git and Git LFS
+- The trained checkpoint (included through Git LFS)
+
+## Get started
+
+Clone the repository and fetch the model weights:
+
+```bash
+git lfs install
+git clone https://github.com/okyanus-11/DrainSight.git
+cd DrainSight
+git lfs pull
+```
+
+Create a virtual environment:
 
 **Windows PowerShell**
 ```powershell
+py -3 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
 **Linux / macOS**
 ```bash
+python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-## Run an image
+## Run predictions
 
-Place the model at `weights/drainsight-yolo11-cls.pt`, then run:
+Classify one image:
 
 ```bash
-python src/predict.py path/to/image.jpg
+python src/predict.py path/to/drain.jpg
 ```
 
-Optional confidence display:
+Show the top three class scores (the default):
 
 ```bash
-python src/predict.py path/to/image.jpg --top 3
+python src/predict.py path/to/drain.jpg --top 3
 ```
 
-The script prints the most likely class and its confidence. Ultralytics also writes prediction output under its normal `runs/classify/predict` directory when saving is enabled.
+Use a custom checkpoint, CPU inference, and avoid saving output:
 
-## Model file distribution
+```bash
+python src/predict.py path/to/drain.jpg --model weights/drainsight-yolo11-cls.pt --device cpu --no-save
+```
 
-The trained weights are approximately 54.4 MiB. They should be committed with **Git LFS**, not as a regular Git blob. See [Git LFS](https://git-lfs.com/) and the repository's model instructions once the weights are uploaded.
+The source can also be a video path, URL, or webcam index:
 
-## Dataset and evaluation
+```bash
+python src/predict.py 0
+```
 
-- Training dataset size: 188 images (reported by the project owner).
-- Per-class image counts, validation/test split, precision, recall, F1-score, and confusion matrix: not yet provided.
-- No claim of production readiness is made.
+By default, Ultralytics saves prediction output under `runs/`. Use `--no-save` to disable this. Run `python src/predict.py --help` for all options.
+
+## Model details
+
+| Property | Value |
+|---|---|
+| Model family | Ultralytics YOLO11 |
+| Task | Image classification |
+| Classes | 3 |
+| Training images | 188 |
+| Checkpoint | `weights/drainsight-yolo11-cls.pt` |
+| Weight distribution | Git LFS |
+
+See [MODEL.md](MODEL.md) for checkpoint details and reproducibility notes.
+
+## Evaluation status
+
+The dataset size is currently known, but the following have not yet been documented:
+
+- Per-class image counts and class balance
+- Train/validation/test split and split methodology
+- Precision, recall, F1-score, and confusion matrix
+- Performance on images captured outside the training environment
+
+These should be measured on a held-out test set before making reliability claims. Avoid evaluating on training images and presenting those results as generalization performance.
 
 ## Limitations
 
-This is an experimental classifier. Lighting, camera angle, water reflections, debris, drain design, and environmental conditions may affect predictions. A prediction only describes the image presented to the model; it does not establish the actual condition of an entire drainage system.
+Predictions can be affected by lighting, camera angle, reflections, debris, drain design, image quality, and local weather conditions. A single image may not show the full drain or the wider drainage system. The model classifies an image; it does not measure water depth, flow rate, blockage severity, or flood risk.
+
+## Development
+
+Run the lightweight unit tests:
+
+```bash
+python -m pip install pytest
+python -m pytest
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development guidelines.
 
 ## License
 
-No project license has been specified yet. Until one is added, reuse and redistribution are not granted by this repository.
+No license has been added yet. Until the repository includes a license, the default copyright rules apply; do not assume reuse or redistribution is permitted.
