@@ -1,0 +1,18 @@
+[project]
+name = "drainsight"
+version = "0.1.0"
+description = "Experimental YOLO11 image classification for storm-drain conditions"
+requires-python = ">=3.10"
+dependencies = [
+    "ultralytics>=8.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra"
