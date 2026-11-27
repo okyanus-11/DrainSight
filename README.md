@@ -109,6 +109,12 @@ By default, Ultralytics saves prediction output under `runs/`. Use `--no-save` t
 
 See [MODEL.md](MODEL.md) for checkpoint details and reproducibility notes.
 
+## Training infrastructure
+
+DrainSight's model was trained using **[EVREN](https://evren.ssyz.org.tr/)**, an end-to-end MLOps and AI development platform developed by Türkiye's **Presidency of Defence Industries (SSB)**. EVREN provides infrastructure for dataset preparation, model training, testing, and deployment.
+
+This is an acknowledgment of the platform used for model training. DrainSight is an independent project and is not an official SSB project; this mention does not imply endorsement, sponsorship, or affiliation.
+
 ## Evaluation status
 
 The dataset size is currently known, but the following have not yet been documented:
